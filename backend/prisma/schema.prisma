@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum CardType {
+  OPERATION
+  DRIVER
+}
+
+model Card {
+  id           String   @id @default(uuid())
+  type         CardType
+  publicId     String   @unique @default(uuid())
+  publicAccess Boolean  @default(false)
+  calendarType String   @default("GREGORIAN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Operation Card fields
+  organizationId     String?
+  organizationName   String?
+  organizationNameEn String   @default("")
+  cardNumber         String?
+  cardIssueDate      String?
+  cardExpiryDate     String?
+  vehicleMaker       String?
+  vehicleMakerEn     String   @default("")
+  vehicleModel       String?
+  vehicleModelEn     String   @default("")
+  plateNumber        String?
+  vehicleColor       String?
+  vehicleColorEn     String   @default("")
+  vehicleModelYear   Int?
+  licenseNumber      String?
+  licenseCity        String?
+  licenseCityEn      String   @default("")
+  licenseIssueDate   String?
+  licenseExpiryDate  String?
+
+  // Driver Card fields
+  driverCardNumber     String?
+  driverName           String?
+  driverNameEn         String   @default("")
+  driverIdentifier     String?
+  driverNationality    String   @default("")
+  driverDateOfBirth    String   @default("")
+  driverBloodType      String   @default("")
+  driverGender         String   @default("")
+  driverHeight         String   @default("")
+  driverWeight         String   @default("")
+  driverEyeColor       String   @default("")
+  driverPhone          String   @default("")
+  driverCardIssueDate  String?
+  driverCardExpiryDate String?
+  driverCardDuration   String?
+  ownerIdentifier      String?
+  ownerName            String?
+  ownerNameEn          String   @default("")
+
+
+}

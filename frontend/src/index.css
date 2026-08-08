@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-maroon: #800020;
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'Tajawal', 'Segoe UI', sans-serif;
+  }
+
+  input, textarea, select {
+    @apply text-base;
+  }
+
+  @media (max-width: 640px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer components {
+  .card-preview {
+    @apply bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200;
+    max-width: 100%;
+  }
+
+  .card-preview-header {
+    background: linear-gradient(135deg, #800020 0%, #a0002a 100%);
+  }
+}
